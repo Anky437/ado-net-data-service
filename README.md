@@ -182,7 +182,3 @@ The verified rollback test attempted to order one USB-C Hub and 9,999 Wireless M
 ## Evidence screenshots
 
 Selected implementation and testing screenshots are available in [`evidence/`](evidence/). The detailed test procedure and observed results are documented in [`PROJECT_REPORT.md`](PROJECT_REPORT.md).
-
-## Notes
-
-The LocalDB connection string is intended for local development. For deployment, use a managed secret for credentials and a properly validated TLS certificate. `IMemoryCache` is process-local; distributed deployments generally require a distributed cache strategy.
