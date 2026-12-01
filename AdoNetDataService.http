@@ -1,0 +1,50 @@
+@baseUrl = http://localhost:5080
+
+### Connected read (first call should return X-Cache: MISS; next call should return HIT)
+GET {{baseUrl}}/api/products
+
+### Disconnected read (SqlDataAdapter + DataSet)
+GET {{baseUrl}}/api/products/disconnected
+
+### Read one product
+GET {{baseUrl}}/api/products/1
+
+### Create a product
+POST {{baseUrl}}/api/products
+Content-Type: application/json
+
+{
+  "name": "Portable SSD 2TB",
+  "category": "Storage",
+  "price": 8999.00,
+  "stock": 8
+}
+
+### Update product 1
+PUT {{baseUrl}}/api/products/1
+Content-Type: application/json
+
+{
+  "name": "Wireless Mouse - Updated",
+  "category": "Accessories",
+  "price": 649.00,
+  "stock": 35
+}
+
+### Create an order (transaction: Orders + OrderItems + Products stock)
+POST {{baseUrl}}/api/orders
+Content-Type: application/json
+
+{
+  "customerName": "Sample Customer",
+  "items": [
+    { "productId": 1, "quantity": 2 },
+    { "productId": 2, "quantity": 1 }
+  ]
+}
+
+### Read order 1 (use the OrderId returned by POST /api/orders)
+GET {{baseUrl}}/api/orders/1
+
+### Delete product 8 (will return 409 if it has been used in an order)
+DELETE {{baseUrl}}/api/products/8
